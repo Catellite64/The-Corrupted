@@ -1,5 +1,9 @@
 package dev.catellite.thecorrupted;
 
+import dev.catellite.thecorrupted.block.TheCorruptedBlocks;
+import dev.catellite.thecorrupted.item.TheCorruptedItems;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
@@ -15,7 +19,18 @@ public class TheCorrupted {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public TheCorrupted(IEventBus modEventBus, ModContainer modContainer) {
+        TheCorruptedItems.register(modEventBus);
+        TheCorruptedBlocks.register(modEventBus);
+
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::addCreative);
+    }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(TheCorruptedItems.TESTITEM);
+            event.accept(TheCorruptedBlocks.TEST_BLOCK);
+        }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
