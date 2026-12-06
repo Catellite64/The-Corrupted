@@ -1,5 +1,7 @@
 {
   "item.thecorrupted.test_item": "Test Item",
 
-  "block.thecorrupted.test_block": "Test Block"
+  "block.thecorrupted.test_block": "Test Block",
+
+  "creativetab.thecorrupted.dev_tab": "Developer Tab"
 }

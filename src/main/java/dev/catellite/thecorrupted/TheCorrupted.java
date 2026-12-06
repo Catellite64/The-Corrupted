@@ -1,6 +1,7 @@
 package dev.catellite.thecorrupted;
 
 import dev.catellite.thecorrupted.block.TheCorruptedBlocks;
+import dev.catellite.thecorrupted.creativetabs.TheCorruptedCreativeTabs;
 import dev.catellite.thecorrupted.item.TheCorruptedItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -21,6 +22,7 @@ public class TheCorrupted {
     public TheCorrupted(IEventBus modEventBus, ModContainer modContainer) {
         TheCorruptedItems.register(modEventBus);
         TheCorruptedBlocks.register(modEventBus);
+        TheCorruptedCreativeTabs.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreative);
