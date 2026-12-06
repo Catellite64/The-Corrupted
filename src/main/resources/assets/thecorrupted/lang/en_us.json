@@ -1,9 +1,0 @@
-{
-  "item.thecorrupted.test_item": "Test Item",
-  "item.thecorrupted.test_item.desc": "A test item from The Corrupted.",
-
-  "block.thecorrupted.test_block": "Test Block",
-  "block.thecorrupted.test_block.desc": "A block from The Corrupted.",
-
-  "itemGroup.thecorrupted.dev_tab": "Developer Tab"
-}

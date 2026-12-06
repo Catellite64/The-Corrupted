@@ -2,6 +2,7 @@ package dev.catellite.thecorrupted
 
 import com.mojang.logging.LogUtils
 import dev.catellite.thecorrupted.config.Config
+import dev.catellite.thecorrupted.datagen.TheCorruptedDataGenerators
 import dev.catellite.thecorrupted.registry.TheCorruptedCreativeTabs
 import dev.catellite.thecorrupted.registry.TheCorruptedBlocks
 import dev.catellite.thecorrupted.registry.TheCorruptedItems
@@ -25,6 +26,7 @@ class TheCorrupted(
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC)
 
+        modEventBus.addListener(TheCorruptedDataGenerators::gatherData)
 
         modEventBus.addListener(this::commonSetup)
     }

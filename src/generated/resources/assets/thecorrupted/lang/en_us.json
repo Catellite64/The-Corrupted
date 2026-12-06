@@ -1,0 +1,7 @@
+{
+  "block.thecorrupted.test_block": "Test Block",
+  "block.thecorrupted.test_block.desc": "Dev Test Block",
+  "item.thecorrupted.test_item": "Test Item",
+  "item.thecorrupted.test_item.desc": "Dev Test Item",
+  "itemGroup.thecorrupted.dev_tab": "The Corrupted Developer Tab"
+}

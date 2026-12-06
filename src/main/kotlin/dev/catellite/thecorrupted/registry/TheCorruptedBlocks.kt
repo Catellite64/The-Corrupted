@@ -1,5 +1,6 @@
 package dev.catellite.thecorrupted.registry
 
+import dev.catellite.thecorrupted.block.CorruptedStone
 import dev.catellite.thecorrupted.block.TestBlock
 import net.neoforged.bus.api.IEventBus
 

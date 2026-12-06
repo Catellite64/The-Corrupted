@@ -14,6 +14,11 @@ object TheCorruptedReg {
     val BLOCKS = DeferredRegister.createBlocks(TheCorrupted.MODID)
     val ITEMS = DeferredRegister.createItems(TheCorrupted.MODID)
 
+    // Data generation tracking
+    val DATA_BLOCKS = mutableListOf<DeferredBlock<out Block>>()
+    val DATA_ITEMS = mutableListOf<DeferredItem<Item>>()
+
+    // Block registration
     fun <T : Block> block(
         name: String,
         block: () -> T
@@ -27,22 +32,31 @@ object TheCorruptedReg {
         ITEMS.register(
             name,
             Supplier {
-                BlockItem(registeredBlock.get(), Item.Properties())
+                BlockItem(
+                    registeredBlock.get(),
+                    Item.Properties()
+                )
             }
         )
+
+        DATA_BLOCKS.add(registeredBlock)
 
         return registeredBlock
     }
 
+    // Item registration
     fun item(
         name: String,
         item: () -> Item
     ): DeferredItem<Item> {
-        return ITEMS.register(
+
+        val registeredItem = ITEMS.register(
             name,
-            Supplier {
-                item()
-            }
+            Supplier { item() }
         )
+
+        DATA_ITEMS.add(registeredItem)
+
+        return registeredItem
     }
 }

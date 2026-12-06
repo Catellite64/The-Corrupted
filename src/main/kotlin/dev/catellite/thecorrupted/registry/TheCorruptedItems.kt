@@ -1,5 +1,6 @@
 package dev.catellite.thecorrupted.registry
 
+import dev.catellite.thecorrupted.item.CorruptedShard
 import dev.catellite.thecorrupted.item.TestItem
 import net.neoforged.bus.api.IEventBus
 
