@@ -1,6 +1,6 @@
 
-modLoader="javafml"
-loaderVersion="${loader_version_range}"
+modLoader="kotlinforforge"
+loaderVersion="[5.13,)"
 license="${mod_license}"
 
 [[mods]]
@@ -24,5 +24,12 @@ side="BOTH"
 modId="minecraft"
 type="required"
 versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="kotlinforforge"
+type="required"
+versionRange="[5.13,)"
 ordering="NONE"
 side="BOTH"

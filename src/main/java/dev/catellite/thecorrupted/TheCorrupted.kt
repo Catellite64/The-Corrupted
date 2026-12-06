@@ -1,41 +1,35 @@
-package dev.catellite.thecorrupted;
+package dev.catellite.thecorrupted
 
-import dev.catellite.thecorrupted.block.TheCorruptedBlocks;
-import dev.catellite.thecorrupted.creativetabs.TheCorruptedCreativeTabs;
-import dev.catellite.thecorrupted.item.TheCorruptedItems;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import org.slf4j.Logger;
-import com.mojang.logging.LogUtils;
-
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.mojang.logging.LogUtils
+import dev.catellite.thecorrupted.registry.TheCorruptedCreativeTabs
+import dev.catellite.thecorrupted.registry.TheCorruptedBlocks
+import dev.catellite.thecorrupted.registry.TheCorruptedItems
+import net.neoforged.bus.api.IEventBus
+import net.neoforged.fml.ModContainer
+import net.neoforged.fml.common.Mod
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
+import org.slf4j.Logger
 
 @Mod(TheCorrupted.MODID)
-public class TheCorrupted {
+class TheCorrupted(
+    modEventBus: IEventBus,
+    modContainer: ModContainer
+) {
 
-    public static final String MODID = "thecorrupted";
-    public static final Logger LOGGER = LogUtils.getLogger();
+    init {
+        TheCorruptedCreativeTabs.register(modEventBus)
+        TheCorruptedItems.register(modEventBus)
+        TheCorruptedBlocks.register(modEventBus)
 
-    public TheCorrupted(IEventBus modEventBus, ModContainer modContainer) {
-        TheCorruptedItems.register(modEventBus);
-        TheCorruptedBlocks.register(modEventBus);
-        TheCorruptedCreativeTabs.register(modEventBus);
-
-        modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::commonSetup)
     }
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(TheCorruptedItems.TESTITEM);
-            event.accept(TheCorruptedBlocks.TEST_BLOCK);
-        }
+    private fun commonSetup(event: FMLCommonSetupEvent) {
+        LOGGER.info("The Corrupted")
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("The Corrupted");
+    companion object {
+        const val MODID = "thecorrupted"
+        val LOGGER: Logger = LogUtils.getLogger()
     }
 }
