@@ -23,7 +23,7 @@ object TheCorruptedCreativeTabs {
         Supplier {
             CreativeModeTab.builder()
                 .icon { ItemStack(Items.OBSIDIAN) }
-                .title(Component.literal("Developer Tab"))
+                .title(Component.translatable("itemGroup.thecorrupted.dev_tab"))
                 .displayItems { parameters, output ->
                     output.accept(TheCorruptedItems.TEST_ITEM.get())
                     output.accept(TheCorruptedBlocks.TEST_BLOCK.get())
