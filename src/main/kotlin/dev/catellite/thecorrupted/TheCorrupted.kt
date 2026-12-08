@@ -13,7 +13,9 @@ import net.neoforged.fml.common.Mod
 import net.neoforged.fml.config.ModConfig
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
 import dev.catellite.thecorrupted.events.PlayerLocationEvents
+import dev.catellite.thecorrupted.events.TestCorruptedEvent
 import dev.catellite.thecorrupted.events.WorkstationEvents
+import dev.catellite.thecorrupted.events.registry.CorruptedEventRegistry
 import net.neoforged.neoforge.common.NeoForge
 import org.slf4j.Logger
 
@@ -40,6 +42,8 @@ class TheCorrupted(
         NeoForge.EVENT_BUS.addListener(WorkstationEvents::onContainerOpen)
         NeoForge.EVENT_BUS.addListener(BlockPlacementEvents::onBlockPlace)
         NeoForge.EVENT_BUS.addListener(BlockPlacementEvents::onBlockBreak)
+
+        CorruptedEventRegistry.register(TestCorruptedEvent())
     }
 
     private fun commonSetup(event: FMLCommonSetupEvent) {
